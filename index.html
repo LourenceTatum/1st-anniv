@@ -1,0 +1,1083 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Code Love Letter</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+
+  <!-- Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+
+    :root {
+      --forest-deep: #082d20;
+      --forest: #0b3d2c;
+      --moss: #19664c;
+      --paper: #f7fff9;
+      --gold: #f2ce74;
+      --mint: #c9efd9;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: "DM Sans", sans-serif;
+      background: var(--forest-deep);
+      color: #f4fff8;
+    }
+
+    /* =========================================
+       MAIN BACKGROUND
+    ========================================= */
+
+    .app-wrapper {
+      position: relative;
+      display: flex;
+      width: 100%;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 2.5rem 1.25rem;
+
+      background:
+        radial-gradient(
+          circle at 15% 20%,
+          rgba(61, 155, 118, 0.35),
+          transparent 28%
+        ),
+        radial-gradient(
+          circle at 85% 80%,
+          rgba(25, 102, 76, 0.30),
+          transparent 30%
+        ),
+        linear-gradient(
+          135deg,
+          #082d20 0%,
+          #0b3d2c 45%,
+          #06412d 100%
+        );
+    }
+
+    /* =========================================
+       AMBIENT GLOW
+    ========================================= */
+
+    .ambient-glow,
+    .sparkle,
+    .paper-grain {
+      position: absolute;
+      pointer-events: none;
+    }
+
+    .ambient-glow {
+      border-radius: 999px;
+      filter: blur(14px);
+      opacity: 0.68;
+    }
+
+    .ambient-glow-one {
+      top: -10rem;
+      left: -11rem;
+      width: 25rem;
+      height: 25rem;
+      background: #3d9b76;
+    }
+
+    .ambient-glow-two {
+      right: -9rem;
+      bottom: -10rem;
+      width: 22rem;
+      height: 22rem;
+      background: #134b37;
+    }
+
+    .ambient-glow-three {
+      top: 36%;
+      right: 16%;
+      width: 12rem;
+      height: 12rem;
+      background: rgba(92, 171, 132, 0.26);
+      filter: blur(50px);
+    }
+
+    /* =========================================
+       BACKGROUND GRAIN
+    ========================================= */
+
+    .paper-grain {
+      inset: 0;
+      opacity: 0.16;
+
+      background-image:
+        radial-gradient(
+          rgba(255, 255, 255, 0.42) 0.8px,
+          transparent 0.9px
+        );
+
+      background-size: 13px 13px;
+
+      mask-image:
+        linear-gradient(
+          to bottom,
+          transparent,
+          #000 18%,
+          #000 85%,
+          transparent
+        );
+    }
+
+    /* =========================================
+       SPARKLES
+    ========================================= */
+
+    .sparkle {
+      width: 0.45rem;
+      height: 0.45rem;
+      border-radius: 999px;
+      background: #dcffe9;
+
+      box-shadow:
+        0 0 18px rgba(211, 255, 227, 0.92);
+
+      animation: drift 6s ease-in-out infinite;
+    }
+
+    .sparkle-one {
+      top: 17%;
+      left: 13%;
+    }
+
+    .sparkle-two {
+      top: 28%;
+      right: 16%;
+      width: 0.28rem;
+      height: 0.28rem;
+      animation-delay: -2s;
+    }
+
+    .sparkle-three {
+      bottom: 18%;
+      left: 18%;
+      width: 0.52rem;
+      height: 0.52rem;
+      animation-delay: -4s;
+    }
+
+    .sparkle-four {
+      right: 10%;
+      bottom: 29%;
+      width: 0.32rem;
+      height: 0.32rem;
+      animation-delay: -1s;
+    }
+
+    /* =========================================
+       MAIN CONTENT
+    ========================================= */
+
+    .letter-shell {
+      position: relative;
+      z-index: 2;
+
+      width: min(100%, 43rem);
+
+      text-align: center;
+
+      animation:
+        rise-in 800ms cubic-bezier(.2, .8, .2, 1) both;
+    }
+
+    /* =========================================
+       TEXT
+    ========================================= */
+
+    .canva-text {
+      color: #f1fff6;
+    }
+
+    .eyebrow {
+      margin: 0;
+
+      font-size: 0.75rem;
+      font-weight: 700;
+
+      letter-spacing: 0.18em;
+
+      text-transform: uppercase;
+
+      color: #d8f3e3;
+    }
+
+    .title-display,
+    .letter-script {
+      font-family: "Playfair Display", serif;
+    }
+
+    .title-display {
+      margin-top: 0.75rem;
+
+      font-size: clamp(
+        2.2rem,
+        5vw,
+        3.25rem
+      );
+
+      font-weight: 700;
+
+      line-height: 1.1;
+
+      color: #f8fff9;
+
+      text-shadow:
+        0 2px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    [data-template-id="letter-intro"] {
+      margin-top: 1rem;
+
+      max-width: 28rem;
+
+      margin-left: auto;
+      margin-right: auto;
+
+      font-size: 1rem;
+
+      line-height: 1.6;
+
+      color: #d8f3e3;
+    }
+
+    /* =========================================
+       ENVELOPE AREA
+    ========================================= */
+
+    .envelope-area {
+      position: relative;
+
+      width: min(100%, 31rem);
+
+      min-height: 15rem;
+
+      margin: 2rem auto 0;
+
+      transition:
+        min-height 600ms ease;
+    }
+
+    /* =========================================
+       ENVELOPE
+    ========================================= */
+
+    .envelope {
+      position: relative;
+
+      width: 100%;
+      height: 13.2rem;
+
+      overflow: hidden;
+
+      border: 1px solid
+        rgba(219, 255, 232, 0.2);
+
+      border-radius: 1.5rem;
+
+      background: #195b43;
+
+      box-shadow:
+        0 26px 60px
+        rgba(2, 27, 17, 0.4);
+
+      transition:
+        opacity 520ms ease,
+        transform 520ms ease,
+        height 520ms ease;
+    }
+
+    /* Envelope bottom/front */
+
+    .envelope::before,
+    .envelope::after {
+      position: absolute;
+
+      z-index: 1;
+
+      content: "";
+    }
+
+    .envelope::before {
+      inset: 0;
+
+      background:
+        rgba(255, 255, 255, 0.08);
+
+      clip-path:
+        polygon(
+          0 0,
+          50% 54%,
+          100% 0,
+          100% 100%,
+          0 100%
+        );
+    }
+
+    .envelope::after {
+      inset: auto 0 0;
+
+      height: 100%;
+
+      background:
+        rgba(5, 48, 33, 0.33);
+
+      clip-path:
+        polygon(
+          0 100%,
+          0 0,
+          50% 54%,
+          100% 0,
+          100% 100%
+        );
+    }
+
+    /* =========================================
+       ENVELOPE FLAP
+    ========================================= */
+
+    .envelope-flap {
+      position: absolute;
+
+      inset: 0;
+
+      z-index: 3;
+
+      background:
+        linear-gradient(
+          135deg,
+          rgba(72, 157, 118, 0.99),
+          rgba(20, 86, 61, 0.99)
+        );
+
+      clip-path:
+        polygon(
+          0 0,
+          100% 0,
+          50% 57%
+        );
+
+      transform-origin: top;
+
+      transition:
+        transform 660ms
+        cubic-bezier(.22, .85, .33, 1);
+    }
+
+    /* =========================================
+       GOLD HEART SEAL
+    ========================================= */
+
+    .seal {
+      position: absolute;
+
+      z-index: 5;
+
+      top: 43%;
+      left: 50%;
+
+      display: grid;
+
+      width: 4.35rem;
+      height: 4.35rem;
+
+      place-items: center;
+
+      border: 4px solid
+        rgba(255, 255, 255, 0.23);
+
+      border-radius: 50%;
+
+      background: var(--gold);
+
+      box-shadow:
+        0 9px 18px
+        rgba(2, 31, 19, 0.3);
+
+      color: #123b2a;
+
+      font-size: 1.4rem;
+
+      transform:
+        translate(-50%, -50%);
+
+      transition:
+        opacity 350ms ease,
+        transform 450ms ease;
+    }
+
+    /* =========================================
+       ENVELOPE TEXT
+    ========================================= */
+
+    .envelope-note {
+      position: absolute;
+
+      z-index: 4;
+
+      right: 1.4rem;
+      bottom: 1.35rem;
+      left: 1.4rem;
+
+      text-align: center;
+
+      text-transform: uppercase;
+
+      color: #effff5;
+
+      font-size: 0.75rem;
+
+      font-weight: 700;
+
+      letter-spacing: 0.08em;
+    }
+
+    /* =========================================
+       OPEN BUTTON
+    ========================================= */
+
+    .reveal-control {
+      margin-top: 0.15rem;
+
+      transition:
+        opacity 250ms ease,
+        transform 250ms ease;
+    }
+
+    .open-button {
+      min-width: 11rem;
+
+      border: 0;
+
+      border-radius: 999px;
+
+      padding:
+        0.9rem 1.7rem;
+
+      background: var(--gold);
+
+      color: #123b2a;
+
+      font-weight: 700;
+
+      cursor: pointer;
+
+      box-shadow:
+        0 11px 25px
+        rgba(1, 31, 18, 0.34);
+
+      transition:
+        transform 180ms ease,
+        filter 180ms ease,
+        box-shadow 180ms ease;
+    }
+
+    .open-button:hover {
+      box-shadow:
+        0 16px 32px
+        rgba(1, 31, 18, 0.42);
+
+      filter: brightness(1.05);
+
+      transform:
+        translateY(-2px);
+    }
+
+    .open-button:active {
+      transform:
+        translateY(0);
+    }
+
+    .open-button:focus-visible,
+    .letter-card:focus-visible {
+      outline:
+        3px solid #f2ce74;
+
+      outline-offset: 5px;
+    }
+
+    /* =========================================
+       OPENED STATUS
+    ========================================= */
+
+    .opened-status {
+      display: none;
+
+      align-items: center;
+      justify-content: center;
+
+      gap: 0.45rem;
+
+      margin-top: 1.3rem;
+
+      color: #d8f3e3;
+    }
+
+    .opened-status::before {
+      width: 0.5rem;
+      height: 0.5rem;
+
+      content: "";
+
+      border-radius: 50%;
+
+      background: currentColor;
+
+      box-shadow:
+        0 0 10px currentColor;
+    }
+
+    /* =========================================
+       LETTER CARD
+    ========================================= */
+
+    .letter-card {
+      width: min(100%, 37rem);
+
+      margin: 0 auto;
+
+      padding:
+        clamp(
+          1.75rem,
+          5vw,
+          3.4rem
+        );
+
+      border:
+        1px solid
+        rgba(205, 247, 221, 0.74);
+
+      border-radius: 1.55rem;
+
+      background:
+        rgba(247, 255, 249, 0.97);
+
+      color: #174534;
+
+      box-shadow:
+        0 25px 65px
+        rgba(2, 31, 19, 0.33);
+
+      opacity: 0;
+
+      pointer-events: none;
+
+      text-align: left;
+
+      transform:
+        translateY(1.6rem)
+        scale(0.98);
+
+      transition:
+        opacity 650ms ease 150ms,
+        transform 650ms
+        cubic-bezier(.2, .8, .2, 1)
+        150ms;
+    }
+
+    .letter-card .canva-text {
+      color: #174534;
+    }
+
+    .letter-script {
+      font-family:
+        "Playfair Display",
+        serif;
+
+      color: #174534;
+    }
+
+    /* =========================================
+       LETTER DECORATION
+    ========================================= */
+
+    .letter-rule {
+      width: 4rem;
+
+      height: 2px;
+
+      margin:
+        1.55rem 0;
+
+      border-radius: 99px;
+
+      background:
+        var(--gold);
+    }
+
+    .letter-heart {
+      display: inline-block;
+
+      line-height: 1;
+
+      color: #d5aa3c;
+
+      font-size: 1.5rem;
+    }
+
+    /* =========================================
+       OPEN ANIMATION
+    ========================================= */
+
+    .is-open .envelope-area {
+      min-height: 0;
+    }
+
+    .is-open .envelope {
+      height: 0;
+
+      opacity: 0;
+
+      pointer-events: none;
+
+      transform:
+        translateY(-1.5rem)
+        scale(0.96);
+    }
+
+    .is-open .envelope-flap {
+      transform:
+        rotateX(155deg);
+    }
+
+    .is-open .seal {
+      opacity: 0;
+
+      transform:
+        translate(-50%, -50%)
+        scale(0.65);
+    }
+
+    .is-open .reveal-control {
+      position: absolute;
+
+      opacity: 0;
+
+      pointer-events: none;
+
+      transform:
+        translateY(-0.75rem);
+    }
+
+    .is-open .opened-status {
+      display: flex;
+    }
+
+    .is-open .letter-card {
+      margin-top: 1.45rem;
+
+      opacity: 1;
+
+      pointer-events: auto;
+
+      transform:
+        translateY(0)
+        scale(1);
+    }
+
+    /* =========================================
+       ANIMATIONS
+    ========================================= */
+
+    @keyframes drift {
+
+      0%,
+      100% {
+        opacity: 0.42;
+
+        transform:
+          translate(0, 0);
+      }
+
+      50% {
+        opacity: 1;
+
+        transform:
+          translate(10px, -17px);
+      }
+    }
+
+    @keyframes rise-in {
+
+      from {
+        opacity: 0;
+
+        transform:
+          translateY(1.6rem);
+      }
+
+      to {
+        opacity: 1;
+
+        transform:
+          translateY(0);
+      }
+    }
+
+    /* =========================================
+       MOBILE
+    ========================================= */
+
+    @media (max-width: 480px) {
+
+      .app-wrapper {
+        align-items: flex-start;
+
+        padding:
+          2rem 1rem;
+      }
+
+      .letter-shell {
+        padding-top:
+          0.8rem;
+      }
+
+      .envelope-area {
+        min-height:
+          12.7rem;
+      }
+
+      .envelope {
+        height:
+          11rem;
+      }
+
+      .envelope-note {
+        right: 1rem;
+        bottom: 1rem;
+        left: 1rem;
+      }
+
+      .title-display {
+        font-size:
+          2rem;
+      }
+    }
+
+    /* =========================================
+       REDUCED MOTION
+    ========================================= */
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+
+        animation-duration:
+          0.01ms !important;
+
+        scroll-behavior:
+          auto !important;
+
+        transition-duration:
+          0.01ms !important;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="app-wrapper">
+
+    <!-- Background effects -->
+
+    <div class="ambient-glow ambient-glow-one"></div>
+
+    <div class="ambient-glow ambient-glow-two"></div>
+
+    <div class="ambient-glow ambient-glow-three"></div>
+
+    <div class="paper-grain"></div>
+
+    <span
+      class="sparkle sparkle-one"
+      aria-hidden="true">
+    </span>
+
+    <span
+      class="sparkle sparkle-two"
+      aria-hidden="true">
+    </span>
+
+    <span
+      class="sparkle sparkle-three"
+      aria-hidden="true">
+    </span>
+
+    <span
+      class="sparkle sparkle-four"
+      aria-hidden="true">
+    </span>
+
+
+    <!-- MAIN -->
+
+    <main
+      class="letter-shell"
+      id="love-letter-experience"
+    >
+
+      <!-- HEADER -->
+
+      <header>
+
+        <p
+          data-template-id="letter-label"
+          class="canva-text eyebrow font-semibold"
+        >
+          Happy Anniversary Baneyneyyyyy 
+        </p>
+
+        <h1
+          data-template-id="letter-title"
+          class="canva-text title-display mt-3 font-semibold leading-tight"
+        >
+          I loveyouuuuuuuuu sooo muchhhh 
+        </h1>
+
+        <p
+          data-template-id="letter-intro"
+          class="canva-text mx-auto mt-4 max-w-md leading-relaxed"
+        >
+          Some feelings deserve more than a message. This one is wrapped especially for you.
+        </p>
+
+      </header>
+
+
+      <!-- ENVELOPE -->
+
+      <section
+        class="envelope-area"
+        aria-label="A love letter waiting to be opened"
+      >
+
+        <div
+          data-template-id="envelope-panel"
+          class="canva-panel envelope"
+        >
+
+          <div class="envelope-flap"></div>
+
+          <div
+            class="seal"
+            aria-hidden="true"
+          >
+            ♥
+          </div>
+
+    
+
+        </div>
+
+      </section>
+
+
+      <!-- OPEN BUTTON -->
+
+      <div class="reveal-control">
+
+        <button
+          data-template-id="open-letter-button"
+          class="canva-button open-button inline-flex items-center justify-center rounded-full px-6 py-3.5 font-semibold"
+          type="button"
+          id="open-button"
+          aria-controls="love-letter-card"
+          aria-expanded="false"
+        >
+          Open letter
+        </button>
+
+      </div>
+
+
+      <!-- OPENED STATUS -->
+
+      <p
+        data-template-id="opened-status"
+        class="canva-text opened-status font-semibold"
+        aria-live="polite"
+      >
+        Thankyouuu for all your efforts baneyneyyy
+      </p>
+
+
+      <!-- LETTER -->
+
+      <article
+        data-template-id="love-letter-card"
+        class="canva-card letter-card"
+        id="love-letter-card"
+        tabindex="-1"
+      >
+
+        <p
+          data-template-id="letter-greeting"
+          class="canva-text letter-script font-semibold"
+        >
+          Baneyneyyyyyyy
+        </p>
+
+        <div
+          class="letter-rule"
+          aria-hidden="true"
+        ></div>
+
+        <p
+          data-template-id="letter-body-one"
+          class="canva-text leading-relaxed"
+        >
+          Haiaiaiaiai baneyneyyyy, i just want you to know that im veryy thankful, saa lahatt lahat. thankyouuuu dahill hindii moo ako iniwann kahitt na sobrangg damingg reasonn paraa iwan mo akoo baneyneyyy. nag stay padin ikaww sakinn kahit naa gantoo yung ugalii kooo, sobrangg thankful talagaa ako baneyneyyy kasii hindii ikaww bumitaww sakinn baneyneyyy 
+        </p>
+
+        <p
+          data-template-id="letter-body-two"
+          class="canva-text mt-5 leading-relaxed"
+        >
+          Thankyouuu talagaa baneyneyyy, hindingg hindii akoo maggg sasawangg mahalinn ikaww baneyneyyyy. ikaww naa talagaaa saa pangg habangg buhayyy koo baneyneyyyy. makulitt mann akoo minsann baneyneyyy, peroo sanaa hindii ikaww mapagodd sakinnnnn :((, promiseee koo sayooo baneyneyyy babawiii akoooo. magg sseryosoo naa akoo baneyneyyyy kooo hindigg hindii ko naa uulitinn yunn mgaa nangyareee nayunn baneyneyyy.
+        </p>
+
+        <p
+          data-template-id="letter-body-three"
+          class="canva-text mt-5 leading-relaxed"
+        >
+          Thank you for being you baneyneyyyy, i appreciate all of your efforts, love, lahatt lahatt baneyneyyyy thankyouuu talagaaaaa baneyenyyyy. iloveeeyouuuusooomuchh baneyneyyy kuuuuu. ikawwww angg tamangg desisyonn naa nangyareee saa buhayy koo baneyneyyyy. iloveeeeyouuuuusoomuchhhhhhhhh. mahall na mahall kitaa baneyneyyy kuuu. hanggangg saa pagtandaa baneyneyyy aaa pinkyy promiseee natinn saaa isatt isaaa, hindii langg too 1st anniversary baneyneyyyy pangg lifetimee na too aaa. yunnn langg baneyneyyy kuuu happyyy anniversaryy ulitt baneyneyyy iloveyouuuusoomuchhhh
+        </p>
+
+
+        <div class="mt-8">
+
+          <p
+            data-template-id="letter-signoff"
+            class="canva-text letter-script italic"
+          >
+            Always yours,
+          </p>
+
+          <p
+            data-template-id="letter-signature"
+            class="canva-text letter-script mt-1 font-semibold"
+          >
+            Renrennn
+          </p>
+
+        </div>
+
+
+        <div
+          class="mt-7 flex justify-end"
+          aria-hidden="true"
+        >
+
+          <span
+            data-template-id="letter-heart"
+            class="canva-text letter-heart"
+          >
+            ♥
+          </span>
+
+        </div>
+
+      </article>
+
+    </main>
+
+  </div>
+
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    document.addEventListener(
+      "DOMContentLoaded",
+      () => {
+
+        const experience =
+          document.getElementById(
+            "love-letter-experience"
+          );
+
+        const openButton =
+          document.getElementById(
+            "open-button"
+          );
+
+        const letterCard =
+          document.getElementById(
+            "love-letter-card"
+          );
+
+
+        openButton.addEventListener(
+          "click",
+          () => {
+
+            if (
+              experience.classList.contains(
+                "is-open"
+              )
+            ) {
+              return;
+            }
+
+
+            experience.classList.add(
+              "is-open"
+            );
+
+
+            openButton.setAttribute(
+              "aria-expanded",
+              "true"
+            );
+
+
+            window.setTimeout(
+              () => {
+
+                letterCard.focus();
+
+              },
+              580
+            );
+
+          }
+        );
+
+      }
+    );
+
+  </script>
+
+</body>
+</html>
